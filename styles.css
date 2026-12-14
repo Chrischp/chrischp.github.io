@@ -243,3 +243,27 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 @media(max-width: 1000px) { .pub-thumbnail { flex-basis: 180px; } .publication { gap: 18px; } }
 @media(max-width: 760px) { .publication { gap: 12px; padding: 19px 0; } .publication h3 { font-size:16.5px; } .pub-thumbnail { flex-basis: 135px; } .authors,.venue { font-size: 13px; } .contact-grid { grid-template-columns: 1fr; } }
 @media(max-width: 420px) { .publication { flex-wrap: wrap; } .publication-body { flex-basis:100%; } .pub-thumbnail { flex-basis:100%; max-width:260px; } .project-media { aspect-ratio: 3/2; } .project-copy {padding:16px;} }
+
+/* Full-size publication and project covers */
+
+.pub-thumbnail .figure-frame,
+.project-media {
+    padding: 0;
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    width: 100%;
+}
+
+.pub-thumbnail img,
+.project-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border: 0;
+}
+
+.project-media {
+    flex-shrink: 0;
+}
